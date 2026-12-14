@@ -6,6 +6,7 @@ import java.util.Set;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/joueurs")
@@ -74,5 +75,16 @@ public class JoueurController {
         cible.setPoidsKg(source.getPoidsKg());
         cible.setStatutJoueur(source.getStatutJoueur() != null ? source.getStatutJoueur() : "Actif");
         cible.setCommentairesJoueur(source.getCommentairesJoueur());
+    }
+
+    @PutMapping("/{id}")
+    public Joueur modifier(@PathVariable Integer id, @RequestBody Joueur donnees) {
+        Joueur joueur = chercher(id);
+        verifier(donnees);
+        if (joueurRepository.existsByNumeroLicenceAndIdJoueurNot(donnees.getNumeroLicence().trim(), id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce numéro de licence existe déjà");
+        }
+        copier(donnees, joueur);
+        return joueurRepository.save(joueur);
     }
 }

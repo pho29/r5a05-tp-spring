@@ -8,4 +8,5 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 
 public interface JoueurRepository extends JpaRepository<Joueur, Integer> {
     boolean existsByNumeroLicence(String numeroLicence);
+    boolean existsByNumeroLicenceAndIdJoueurNot(String numeroLicence, Integer idJoueur);
 }
