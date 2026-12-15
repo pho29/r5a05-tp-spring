@@ -93,6 +93,6 @@ public class JoueurController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void supprimer(@PathVariable Integer id) {
         chercher(id);
-        joueurRepository.deleteById(id); // ses participations sont supprimées par la BDD (ON DELETE CASCADE)
+        joueurRepository.deleteById(id);
     }
 }
