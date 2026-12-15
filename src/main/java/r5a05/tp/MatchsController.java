@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 @RequestMapping("/matchs")
@@ -81,5 +82,11 @@ public class MatchsController {
         verifier(donnees);
         copier(donnees, match);
         return matchsRepository.save(match);
+    }
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Integer id) {
+        chercher(id);
+        matchsRepository.deleteById(id);
     }
 }
