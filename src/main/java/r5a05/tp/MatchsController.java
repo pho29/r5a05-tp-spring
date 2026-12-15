@@ -12,6 +12,7 @@ import java.util.Set;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/matchs")
@@ -72,5 +73,13 @@ public class MatchsController {
         if (source.getStatutMatch() != null) cible.setStatutMatch(source.getStatutMatch());
         if (source.getSchemaTactique() != null) cible.setSchemaTactique(source.getSchemaTactique());
         cible.setCommentairesMatch(source.getCommentairesMatch());
+    }
+
+    @PutMapping("/{id}")
+    public Matchs modifier(@PathVariable Integer id, @RequestBody Matchs donnees) {
+        Matchs match = chercher(id);
+        verifier(donnees);
+        copier(donnees, match);
+        return matchsRepository.save(match);
     }
 }
