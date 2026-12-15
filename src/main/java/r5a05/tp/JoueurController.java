@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 @RequestMapping("/joueurs")
@@ -86,5 +87,12 @@ public class JoueurController {
         }
         copier(donnees, joueur);
         return joueurRepository.save(joueur);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Integer id) {
+        chercher(id);
+        joueurRepository.deleteById(id); // ses participations sont supprimées par la BDD (ON DELETE CASCADE)
     }
 }
