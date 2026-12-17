@@ -12,7 +12,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
+import org.springframework.http.HttpMethod;
 @Configuration
 @EnableMethodSecurity
 public class R505WebSecurityConfigurer {
@@ -29,6 +29,7 @@ public class R505WebSecurityConfigurer {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**", "/bonjour", "/error").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/equipes", "/equipes/*/calendrier").permitAll()
                         .anyRequest().authenticated());
 
         http.authenticationProvider(provider);
